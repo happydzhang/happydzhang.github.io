@@ -1,29 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="scale-labs">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sauron: An Eye for Evidence | Scale Labs</title>
+<title>Sauron: An Eye for Evidence | Daniel Yue Zhang</title>
 <meta name="description" content="Introducing Sauron, an evidence-first agentic verifier for long-horizon tasks: every verdict comes with verified, source-located receipts." />
 <style>
-/* ==========================================================================
-   SCALE LABS BLOG POST TEMPLATE
-   --------------------------------------------------------------------------
-   Every class/value below was extracted from the live site (labs.scale.com),
-   including the compiled Tailwind CSS and the Sanity portable-text renderer
-   in the JS bundle — so the block styles here are the site's actual
-   definitions, not an approximation.
-
-   Token vocabulary follows ScaleUI 3's `scale-labs` theme (Geist Mono,
-   radius 0, near-black primary, data-mode dark switch). Token *values* are
-   the live site's measured values, so what renders here is what ships.
-
-   NOTE ON DARK MODE: the live blog is light-only (there is no `data-mode`
-   in the site's CSS). Dark support below is the ScaleUI 3 scale-labs theme
-   applied on top — default is light, matching production exactly. Toggle
-   with `data-mode="dark"` on <html>, or the button in the header.
-   ========================================================================== */
-
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: "Geist Mono";
@@ -38,10 +20,10 @@
 @font-face { font-family: "Aeonik"; src: url("fonts/Aeonik-Bold.woff2")    format("woff2"); font-weight: 700; font-display: swap; }
 
 /* ==========================================================================
-   TOKENS — ScaleUI 3 `scale-labs` theme vocabulary, live-site values
+   TOKENS — article colors, typography, and spacing
    ========================================================================== */
 :root {
-  /* Site-specific ink + hairline scale (labs.scale.com defines these itself) */
+  /* Ink and hairline colors */
   --ink: #111;
   --ink-dim: #333;
   --ink-faint: #999;
@@ -58,7 +40,7 @@
   --neutral-800: #262626;
   --neutral-900: #171717;
 
-  /* ScaleUI 3 semantic tokens → mapped onto the values the site renders */
+  /* Semantic color and shape tokens */
   --background: #fff;
   --foreground: var(--ink);
   --card: #fff;
@@ -67,8 +49,8 @@
   --primary: var(--ink);
   --primary-foreground: #fff;
   --border: var(--neutral-200);
-  --radius: 0;         /* scale-labs: sharp */
-  --radius-button: 0;  /* scale-labs: sharp */
+  --radius: 0;
+  --radius-button: 0;
 
   /* Typography scale (Tailwind v4 defaults + the site's two custom steps) */
   --text-xs: .75rem;
@@ -104,7 +86,7 @@
   --code-linenum: #909090;
 }
 
-/* Dark mode — ScaleUI 3 scale-labs (`data-mode="dark"`). Not on the live site. */
+/* Dark-mode color tokens */
 [data-mode="dark"] {
   --ink: #fafafa;
   --ink-dim: #d4d4d4;
@@ -533,36 +515,10 @@ img { display: block; max-width: 100%; }
 .toc a[aria-current="true"] { color: var(--ink); border-left-color: var(--ink); }
 
 /* ==========================================================================
-   POST FOOTER + SITE FOOTER
+   POST FOOTER
    ========================================================================== */
 .post-footer { border-top: 1px solid var(--neutral-200); }
 .post-footer__inner { padding-block: 2rem; }
-
-.site-footer { width: 100%; border-top: 1px solid var(--hairline); background: var(--background); }
-.site-footer__newsletter {
-  padding-block: 2rem; border-bottom: 1px solid var(--neutral-200);
-  display: flex; flex-direction: column; align-items: flex-start;
-  justify-content: space-between; gap: 1rem;
-}
-@media (min-width: 640px) { .site-footer__newsletter { flex-direction: row; align-items: center; } }
-.newsletter__copy { text-align: left; }
-.newsletter__title {
-  font-size: var(--text-sm); font-weight: 500; color: var(--ink);
-  text-transform: uppercase; letter-spacing: var(--tracking-wider); margin-bottom: .25rem;
-}
-.newsletter__copy:hover .newsletter__title { text-decoration: underline; text-underline-offset: 2px; }
-.newsletter__sub { font-size: var(--text-xs); color: var(--neutral-600); }
-
-.site-footer__legal {
-  padding-block: 1.5rem; display: flex; flex-direction: column;
-  align-items: center; justify-content: space-between; gap: 1rem;
-}
-@media (min-width: 640px) { .site-footer__legal { flex-direction: row; } }
-.site-footer__legal p { font-size: var(--text-xs); color: var(--neutral-600); }
-.site-footer__legal p a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.site-footer__links { display: flex; align-items: center; gap: 1rem; }
-.site-footer__links a { font-size: var(--text-xs); color: var(--neutral-600); transition: color .15s; }
-.site-footer__links a:hover { color: var(--ink); }
 
 /* ==========================================================================
    LIGHTBOX  —  the site opens images in a Radix dialog
@@ -1638,7 +1594,7 @@ img { display: block; max-width: 100%; }
    PRINT — for circulating drafts as PDF
    ========================================================================== */
 @media print {
-  .site-header, .toc, .post-footer, .site-footer, .mobile-nav, .lightbox { display: none !important; }
+  .site-header, .toc, .post-footer, .mobile-nav, .lightbox { display: none !important; }
   .post-body { padding-block: 0; }
   .prose { max-width: none; }
   .code-block, .figure-image, .figure-table, .figure-chart { break-inside: avoid; }
@@ -2076,33 +2032,15 @@ img { display: block; max-width: 100%; }
     </div>
   </article>
 
-  <!-- ============================== ALL POSTS ============================== -->
+  <!-- ============================== BACK TO HOME ============================== -->
   <div class="post-footer">
     <div class="container post-footer__inner">
-      <a class="btn-outline" href="/blog">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All posts
+      <a class="btn-outline" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to home
       </a>
     </div>
   </div>
 </main>
-
-<!-- ============================== SITE FOOTER ============================== -->
-<footer class="site-footer">
-  <div class="container site-footer__newsletter">
-    <button type="button" class="newsletter__copy">
-      <p class="newsletter__title">Scale Labs Newsletter</p>
-      <p class="newsletter__sub">Research, benchmarks, and insights — delivered to your inbox.</p>
-    </button>
-    <button type="button" class="btn-outline">Subscribe to newsletter</button>
-  </div>
-  <div class="container site-footer__legal">
-    <p>Copyright 2026 <a href="https://scale.com/" target="_blank" rel="noopener noreferrer">Scale Inc.</a> All rights reserved.</p>
-    <div class="site-footer__links">
-      <a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a>
-      <a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
-    </div>
-  </div>
-</footer>
 
 <!-- Image lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
@@ -2203,21 +2141,6 @@ img { display: block; max-width: 100%; }
     if (e.key === 'Escape') lb.setAttribute('data-open', 'false');
   });
 
-  /* ---------- Mobile menu ---------- */
-  var menuBtn = document.querySelector('[data-toggle-menu]');
-  var mobileNav = document.getElementById('mobile-nav');
-  menuBtn.addEventListener('click', function () {
-    var open = mobileNav.getAttribute('data-open') === 'true';
-    mobileNav.setAttribute('data-open', String(!open));
-    menuBtn.setAttribute('aria-expanded', String(!open));
-  });
-
-  /* ---------- Dark-mode toggle (template affordance; live site is light-only) ---------- */
-  document.querySelector('[data-toggle-mode]').addEventListener('click', function () {
-    var html = document.documentElement;
-    if (html.getAttribute('data-mode') === 'dark') html.removeAttribute('data-mode');
-    else html.setAttribute('data-mode', 'dark');
-  });
 })();
 </script>
 
